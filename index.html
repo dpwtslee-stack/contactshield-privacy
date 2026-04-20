@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ContactShield - Privacy Policy</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; line-height: 1.6; color: #333; }
+        h1 { color: #1B73E8; }
+        h2 { color: #1557B0; margin-top: 30px; }
+        .date { color: #666; font-size: 14px; }
+        code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <h1>ContactShield - Privacy Policy</h1>
+    <p class="date">Last updated: April 20, 2026</p>
+
+    <h2>Overview</h2>
+    <p>ContactShield ("we", "the app") automatically blocks incoming calls and SMS/MMS messages from phone numbers that are not saved in your device's contacts. We are committed to protecting your privacy and being transparent about our data practices.</p>
+    <p><strong>ContactShield does NOT collect, store, or transmit any personal data off your device.</strong> All processing — reading your contacts, screening calls, filtering SMS — happens entirely on your phone. The app has no backend server and requires no internet connection for its core functionality.</p>
+
+    <h2>Data Access &amp; Handling</h2>
+    <ul>
+        <li><strong>Contacts:</strong> The app reads your contacts list on-device to decide whether an incoming call or SMS comes from a known number. Contact data is <em>never</em> uploaded, copied, or shared. It is read at the moment a call/SMS arrives and then discarded from memory.</li>
+        <li><strong>SMS &amp; MMS:</strong> Because ContactShield acts as your default SMS handler (an Android requirement for blocking incoming SMS), the app receives the raw content of inbound messages so it can decide whether to block them or pass them to your preferred messaging app. Message contents are <em>not</em> stored in a log, uploaded, or analyzed for advertising. Allowed messages are forwarded to the messaging app you choose in Settings.</li>
+        <li><strong>Call log:</strong> The app reads incoming call metadata (phone number, timestamp) solely to display your blocked-call history inside the app. This history lives only on your device and can be cleared at any time from within the app.</li>
+        <li><strong>Phone state:</strong> Used by Android's <code>CallScreeningService</code> to reject unwanted calls before your phone rings. No call audio is ever accessed.</li>
+        <li><strong>Settings:</strong> Your preferences (paused state, pass-through choices, allow list) are stored locally using Android SharedPreferences / Room. This data never leaves your device.</li>
+        <li><strong>No analytics:</strong> We do not use Google Analytics, Firebase, Crashlytics, or any other analytics/tracking SDK.</li>
+        <li><strong>No ads:</strong> The app contains no advertisements and no advertising SDKs.</li>
+        <li><strong>No cloud services:</strong> ContactShield works entirely offline. No internet permission is requested.</li>
+    </ul>
+
+    <h2>Permissions</h2>
+    <p>The app requests the following Android permissions. Each is used strictly for the functionality described:</p>
+    <ul>
+        <li><strong>READ_CONTACTS:</strong> Required to decide whether an incoming call or SMS is from a known contact.</li>
+        <li><strong>READ_CALL_LOG / WRITE_CALL_LOG:</strong> Required to display blocked-call history and, where supported by the OS, suppress blocked calls from the system call log.</li>
+        <li><strong>READ_PHONE_STATE / READ_PHONE_NUMBERS / ANSWER_PHONE_CALLS:</strong> Required by Android's CallScreeningService to identify the caller and reject the call before it rings.</li>
+        <li><strong>READ_SMS / SEND_SMS / RECEIVE_SMS / RECEIVE_MMS / RECEIVE_WAP_PUSH:</strong> Required because ContactShield must be set as the default SMS handler in order to intercept and block inbound spam messages. These are Android platform requirements for any default SMS application.</li>
+        <li><strong>POST_NOTIFICATIONS:</strong> Required to show the silent foreground notifications that surface blocked-call events.</li>
+    </ul>
+    <p>The app requests <strong>no</strong> network permission (<code>INTERNET</code> is not declared), so it is technically incapable of sending any data off the device.</p>
+
+    <h2>Third-Party Services</h2>
+    <p>ContactShield does not use any third-party SDKs, analytics providers, crash reporters, or advertising networks. The only libraries bundled are open-source Android framework components (AndroidX, Jetpack Compose, Kotlin Coroutines, Room). None of them make network calls from within ContactShield.</p>
+
+    <h2>Data Retention &amp; Deletion</h2>
+    <p>The blocked-call history is kept for up to 30 days on-device, then automatically purged. You can clear the entire history at any time from inside the app (Settings → Clear blocked log). Uninstalling the app removes all stored data immediately.</p>
+
+    <h2>Children's Privacy</h2>
+    <p>ContactShield does not target children under 13 and does not knowingly collect any data from anyone. Because no data is collected, there is no COPPA compliance data to report.</p>
+
+    <h2>Data Security</h2>
+    <p>Since no personal data is collected or transmitted, there is no external data-breach risk attributable to our app. All settings are stored locally using Android's standard storage primitives.</p>
+
+    <h2>Default SMS Handler Disclosure</h2>
+    <p>Google Play's Personal and Sensitive Information policy requires apps that request SMS permissions to disclose their use. ContactShield uses SMS permissions solely to operate as your default SMS handler for the purpose of blocking unwanted messages. No message content is ever transmitted off your device, stored for analytics, or used for advertising. You can stop using ContactShield as your default SMS handler at any time via Android Settings → Apps → Default apps → SMS app.</p>
+
+    <h2>Changes to This Policy</h2>
+    <p>We may update this privacy policy from time to time. The latest version will always be available at this URL, and the "Last updated" date above will change.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about this privacy policy? Email: <strong>contactshield.app@gmail.com</strong></p>
+</body>
+</html>
