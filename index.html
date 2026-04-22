@@ -14,7 +14,7 @@
 </head>
 <body>
     <h1>ContactShield - Privacy Policy</h1>
-    <p class="date">Last updated: April 20, 2026</p>
+    <p class="date">Last updated: April 22, 2026</p>
 
     <h2>Overview</h2>
     <p>ContactShield ("we", "the app") automatically blocks incoming calls and SMS/MMS messages from phone numbers that are not saved in your device's contacts. We are committed to protecting your privacy and being transparent about our data practices.</p>
@@ -40,11 +40,18 @@
         <li><strong>READ_PHONE_STATE / READ_PHONE_NUMBERS / ANSWER_PHONE_CALLS:</strong> Required by Android's CallScreeningService to identify the caller and reject the call before it rings.</li>
         <li><strong>READ_SMS / SEND_SMS / RECEIVE_SMS / RECEIVE_MMS / RECEIVE_WAP_PUSH:</strong> Required because ContactShield must be set as the default SMS handler in order to intercept and block inbound spam messages. These are Android platform requirements for any default SMS application.</li>
         <li><strong>POST_NOTIFICATIONS:</strong> Required to show the silent foreground notifications that surface blocked-call events.</li>
+        <li><strong>BILLING (com.android.vending.BILLING):</strong> Required to offer optional developer tips through Google Play. This permission does NOT grant internet access; all billing communication happens through the Google Play Store app on your device via inter-process communication (IPC).</li>
     </ul>
     <p>The app requests <strong>no</strong> network permission (<code>INTERNET</code> is not declared), so it is technically incapable of sending any data off the device.</p>
 
     <h2>Third-Party Services</h2>
-    <p>ContactShield does not use any third-party SDKs, analytics providers, crash reporters, or advertising networks. The only libraries bundled are open-source Android framework components (AndroidX, Jetpack Compose, Kotlin Coroutines, Room). None of them make network calls from within ContactShield.</p>
+    <p>ContactShield does not use any analytics providers, crash reporters, or advertising networks. The core libraries bundled are open-source Android framework components (AndroidX, Jetpack Compose, Kotlin Coroutines, Room). None of them make network calls from within ContactShield.</p>
+    <p>The app also integrates the <strong>Google Play Billing Library</strong> to enable optional in-app developer tips (see the next section). The Billing Library communicates with the Google Play Store app on your device via IPC — it does not make internet requests from ContactShield itself. ContactShield's own manifest does not declare the <code>INTERNET</code> permission.</p>
+
+    <h2>In-App Purchases</h2>
+    <p>ContactShield offers optional one-time <strong>Developer Tips</strong> (Snack, Coffee, Pizza, Gift) in the Settings screen. These are entirely voluntary and unlock <strong>no features</strong> — ContactShield is fully functional without them. The only visible effect of a tip is a small "Supporter since &lt;month&gt;" badge shown locally on your Settings screen.</p>
+    <p>All purchase transactions are processed by <strong>Google Play Billing</strong>. ContactShield never sees, stores, or transmits your payment information — Google Play handles all payment processing. See <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> for how Google handles payment data.</p>
+    <p>Tip purchases are <em>consumable</em> — you can tip again at any time. No subscription is involved. The only data ContactShield stores locally as a result of a tip is (a) the first tip's year-month (e.g. "2026-04") to drive the "Supporter since" badge, and (b) a local count of how many tips you've given. Neither is transmitted off your device.</p>
 
     <h2>Data Retention &amp; Deletion</h2>
     <p>The blocked-call history is kept for up to 30 days on-device, then automatically purged. You can clear the entire history at any time from inside the app (Settings → Clear blocked log). Uninstalling the app removes all stored data immediately.</p>
